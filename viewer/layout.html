@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action 'none'">
+  <title>Receipt Gap · Checkout recovery</title>
+  <style>@@STYLE@@</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to report</a>
+<div class="shell">
+  <aside class="sidebar">
+    <a class="brand" href="#overview"><span>Receipt Gap<small>Checkout recovery</small></span></a>
+    <nav aria-label="Workspace">
+      <h2>Workspace</h2>
+      <a href="#overview" data-tab="overview"><span class="icon grid-icon" aria-hidden="true"></span>Overview</a>
+      <a href="#explorer" data-tab="explorer"><span class="icon trace-icon" aria-hidden="true"></span>Trace explorer</a>
+      <a href="#crash" data-tab="crash" hidden><span class="icon file-icon" aria-hidden="true"></span>Crash evidence</a>
+    </nav>
+    <div class="sidebar-foot"><span class="dot"></span> Local test environment</div>
+  </aside>
+  <div class="canvas">
+    <header class="topbar"><span>Workspace</span><span aria-hidden="true">/</span><strong id="crumb">Overview</strong><span class="local">Offline report</span></header>
+    <main id="content" tabindex="-1">
+      <div class="page-head">
+        <div><h1 id="pageTitle">Recovery overview</h1><p id="subtitle">Inspect checkout decisions against the merchant’s order journal.</p></div>
+        <div id="adapterControl"><label for="adapter">Integration under test</label><select id="adapter"></select></div>
+      </div>
+      <div id="overviewPage">
+        <section class="hero">
+          <div class="hero-copy"><h2>Scenarios tested</h2><strong id="cases">—</strong>
+          <div class="counts"><span><i class="dot"></i><b id="passed"></b> passed</span><span><i class="dot fail-dot"></i><b id="failed"></b> failed</span></div></div>
+          <a class="primary" href="#explorer">Explore traces <span aria-hidden="true">↗</span></a>
+        </section>
+        <div class="columns">
+          <section class="panel" id="pair" aria-labelledby="pairTitle">
+            <h2 id="pairTitle">Same timeout, two outcomes</h2>
+            <p>The agent sees the same evidence in both runs. Open a trace to see what the merchant recorded.</p>
+            <div class="twins">
+              <button id="placed"><span class="count-tile">01</span><span>Merchant recorded an order</span><span class="arrow" aria-hidden="true">↗</span></button>
+              <button id="absent"><span class="count-tile">00</span><span>Merchant recorded no order</span><span class="arrow" aria-hidden="true">↗</span></button>
+            </div>
+            <div class="hash"><span>Shared observation fingerprint</span><code id="prefix"></code></div>
+          </section>
+          <section class="panel adapter-panel"><h2>Adapter results</h2><p>Open an adapter to inspect its scenarios.</p>
+            <div class="table-head"><span>Adapter</span><span>Passed / total</span></div><div id="suiteRows"></div>
+          </section>
+        </div>
+      </div>
+      <section class="panel" id="explorerPage" hidden aria-label="Trace explorer">
+        <div class="section-head"><h2>Scenario trace</h2><span id="verdict"></span></div>
+        <div class="filters">
+          <label>Cases<select id="filter"><option value="all">All cases</option><option value="failed">Failed only</option><option value="passed">Passed only</option></select></label>
+          <label>Scenario<select id="scenario"></select></label>
+        </div>
+        <p id="empty" hidden>No cases match this filter.</p>
+        <div id="trace">
+          <p id="description"></p>
+          <div class="tracebox"><nav aria-label="Decisions" id="steps"></nav>
+            <article aria-live="polite"><small id="position"></small><h3 id="action"></h3><p id="event"></p><div class="facts" id="facts"></div></article>
+          </div>
+          <p id="violations"></p><details><summary>Replay this case locally</summary><pre id="command"></pre></details>
+        </div>
+      </section>
+      <section id="experiment" class="panel" hidden aria-labelledby="crashTitle">
+        <h2 id="crashTitle">When the checkout worker dies</h2>
+        <p>A local HTTP merchant killed the worker before sending a response. Both workers restarted with the same approval and pending submit in SQLite. Each queried the original purchase.</p>
+        <div class="facts" id="crashFacts"></div>
+        <details><summary>Inspect the crash evidence</summary><pre id="crashEvidence"></pre></details>
+      </section>
+      <footer>Independent engineering work sample · Synthetic purchases and merchant orders</footer>
+    </main>
+  </div>
+</div>
+<script type="application/json" id="runs">@@DATA@@</script>
+<script type="application/json" id="crashRuns">@@CRASH@@</script>
+<script>@@SCRIPT@@</script>
+</body>
+</html>

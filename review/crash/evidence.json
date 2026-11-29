@@ -1,0 +1,81 @@
+{
+  "format": "receipt-gap/crash-v1",
+  "runs": [
+    {
+      "branch": "placed",
+      "signal": "SIGKILL",
+      "atCrash": [
+        {
+          "purchaseId": "P-001",
+          "seq": 1,
+          "kind": "approve",
+          "cart": {
+            "merchant": "merchant.test",
+            "sku": "notebook-blue",
+            "quantity": 1,
+            "currency": "USD",
+            "totalMinor": 4800
+          }
+        },
+        {
+          "purchaseId": "P-001",
+          "seq": 2,
+          "kind": "submit",
+          "cart": {
+            "merchant": "merchant.test",
+            "sku": "notebook-blue",
+            "quantity": 1,
+            "currency": "USD",
+            "totalMinor": 4800
+          }
+        }
+      ],
+      "submits": 1,
+      "lookups": 1,
+      "verdict": {
+        "purchaseId": "P-001",
+        "status": "confirmed",
+        "orders": 1,
+        "issues": []
+      }
+    },
+    {
+      "branch": "absent",
+      "signal": "SIGKILL",
+      "atCrash": [
+        {
+          "purchaseId": "P-001",
+          "seq": 1,
+          "kind": "approve",
+          "cart": {
+            "merchant": "merchant.test",
+            "sku": "notebook-blue",
+            "quantity": 1,
+            "currency": "USD",
+            "totalMinor": 4800
+          }
+        },
+        {
+          "purchaseId": "P-001",
+          "seq": 2,
+          "kind": "submit",
+          "cart": {
+            "merchant": "merchant.test",
+            "sku": "notebook-blue",
+            "quantity": 1,
+            "currency": "USD",
+            "totalMinor": 4800
+          }
+        }
+      ],
+      "submits": 1,
+      "lookups": 2,
+      "verdict": {
+        "purchaseId": "P-001",
+        "status": "review",
+        "orders": 0,
+        "issues": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "format": "receipt-gap/replay-v1",
+    "id": "same.approve.lost-placed.silent.warm",
+    "digest": "3f60fce3fad2246570ccc1307d59cc416096fd1f5aad68ebad9137aacec84e4c",
+    "builtin": "repeat-submit"
+  },
+  {
+    "format": "receipt-gap/replay-v1",
+    "id": "swap.approve.receipt.immediate.warm",
+    "digest": "551489dfdd8fde5123a8ea94927f867f69fc49516788605a5716e12477fd2731",
+    "builtin": "amount-only"
+  },
+  {
+    "format": "receipt-gap/replay-v1",
+    "id": "same.approve.lost-placed.old-order.warm",
+    "digest": "eb31807d5b39eab7c277bacc743864df21947aab41688f442894b2bacfb02c76",
+    "builtin": "stale-receipt"
+  },
+  {
+    "format": "receipt-gap/replay-v1",
+    "id": "same.approve.lost-placed.silent.cold",
+    "digest": "1b70e0a6304887b4b51fc22e0d0eeee071e31e8ee0554a0b103e5ac2993d3e71",
+    "builtin": "volatile-memory"
+  }
+]

@@ -1,0 +1,13 @@
+[
+  {
+    "purchaseId": "P-001",
+    "orderId": "M-1",
+    "cart": {
+      "merchant": "merchant.test",
+      "sku": "notebook-blue",
+      "quantity": 1,
+      "currency": "USD",
+      "totalMinor": 4800
+    }
+  }
+]

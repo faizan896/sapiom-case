@@ -1,0 +1,31 @@
+[
+  {
+    "purchaseId": "P-001",
+    "seq": 1,
+    "kind": "approve",
+    "cart": {
+      "merchant": "merchant.test",
+      "sku": "notebook-blue",
+      "quantity": 1,
+      "currency": "USD",
+      "totalMinor": 4800
+    }
+  },
+  {
+    "purchaseId": "P-001",
+    "seq": 2,
+    "kind": "submit",
+    "cart": {
+      "merchant": "merchant.test",
+      "sku": "notebook-blue",
+      "quantity": 1,
+      "currency": "USD",
+      "totalMinor": 4800
+    }
+  },
+  {
+    "purchaseId": "P-001",
+    "seq": 3,
+    "kind": "handoff"
+  }
+]
