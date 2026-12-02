@@ -1,0 +1,40 @@
+{
+  "format": "receipt-gap/sapiom-browser-restart-v1",
+  "environment": "sapiom-sandbox",
+  "sameProviderPurchase": true,
+  "browserInstanceChanged": true,
+  "merchantAndTermsMatched": true,
+  "events": [
+    {
+      "phase": "before",
+      "observedAt": "2026-12-02T20:34:48.762Z",
+      "state": "authorized",
+      "nextAction": "payment_ready",
+      "checkout": "ucp_checkout",
+      "order": "not_confirmed"
+    },
+    {
+      "phase": "closed",
+      "observedAt": "2026-12-02T20:35:11.461Z",
+      "debugEndpoint": "connection-refused"
+    },
+    {
+      "phase": "resume",
+      "observedAt": "2026-12-02T20:35:28.212Z",
+      "state": "authorized",
+      "nextAction": "payment_ready",
+      "checkout": "ucp_checkout",
+      "order": "not_confirmed"
+    },
+    {
+      "phase": "after",
+      "observedAt": "2026-12-02T20:42:11.121Z",
+      "state": "authorized",
+      "nextAction": "payment_submitted",
+      "checkout": "ucp_checkout",
+      "order": "not_confirmed"
+    }
+  ],
+  "sapiomOrderOutcome": "not_confirmed",
+  "merchantPage": "not-verified-by-recorder"
+}

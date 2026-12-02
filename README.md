@@ -102,6 +102,10 @@ Export a single cutoff window that includes complete purchase histories. Normali
 
 A **submit** row represents a checkout that may have reached the merchant. Collapse local transport retries that were known to stop before send. **receipt** means that the application saw merchant evidence, and **confirm** means it reported success. The adapter checks a single SKU or an externally normalized basket identifier. Preserve the binding between that identifier and the full basket in your exporter. Supply only normalized fields; the output reports purchase IDs, counts and issue codes. Identical exported rows are deduplicated, conflicting rows are rejected, and array order does not determine event order. The checker assumes honest and complete source journals. A report cannot authenticate its source or resolve a missing bank-side record.
 
+## Sapiom sandbox: browser restart
+
+A real Sapiom sandbox purchase was paid from a second browser after the first was killed before **Pay now**. The purchase ID, merchant and total stayed the same, the card was handed over once, and the merchant page confirmed the order. Sapiom's API still read `payment_submitted` with order `not_confirmed` after repeated refreshes. The trace, the merchant screenshot and the steps to repeat it are in [docs/sapiom-sandbox-restart.md](docs/sapiom-sandbox-restart.md).
+
 ## Sapiom contract example
 
 ```sh

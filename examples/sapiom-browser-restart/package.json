@@ -1,0 +1,10 @@
+{
+  "name": "sapiom-browser-restart",
+  "private": true,
+  "type": "module",
+  "description": "Pays one Sapiom sandbox UCP purchase from a second browser process after the first one is killed before submit.",
+  "dependencies": {
+    "@sapiom/browser-pay": "0.7.0",
+    "playwright": "1.65.2"
+  }
+}
