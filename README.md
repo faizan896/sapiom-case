@@ -104,7 +104,7 @@ A **submit** row represents a checkout that may have reached the merchant. Colla
 
 ## Sapiom sandbox: browser restart
 
-A real Sapiom sandbox purchase was paid from a second browser after the first was killed before **Pay now**. The purchase ID, merchant and total stayed the same, the card was handed over once, and the merchant page confirmed the order. Sapiom's API still read `payment_submitted` with order `not_confirmed` after repeated refreshes. The trace, the merchant screenshot and the steps to repeat it are in [docs/sapiom-sandbox-restart.md](docs/sapiom-sandbox-restart.md).
+Two real Sapiom sandbox purchases were resumed in a second browser after the first was killed before **Pay now**. With Browser Pay 0.7.0 the card was sent once and the merchant page confirmed the order, but Sapiom's API kept order `not_confirmed`. With 0.9.0 Browser Pay refused the card with `checkout_mismatch`, even on the checkout page the first browser had opened, so nothing was sent. In both runs the browser's Shopify checkout token differed from the purchase's. The traces and the steps to repeat them are in [docs/sapiom-sandbox-restart.md](docs/sapiom-sandbox-restart.md).
 
 ## Sapiom contract example
 

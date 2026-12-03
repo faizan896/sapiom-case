@@ -1,11 +1,13 @@
 // Usage: node checkout.mjs first|second
-//   first:  opens the purchase's continueUrl, fills shipping and the placeholder card, then waits. Kill it before submit.
-//   second: a new browser process on the same port fills the same purchase, waits for ./go, submits once,
-//           then reports the outcome to Sapiom with the documented UCP refresh. It never creates a purchase.
+//   first:  opens the purchase's continueUrl once, saves the checkout page it lands on to ./checkout-page,
+//           fills shipping and the placeholder card, then waits. Kill it before submit.
+//   second: a new browser process with first's profile on the same port reopens that checkout page (not continueUrl,
+//           which starts a new checkout), fills the same purchase, waits for ./go, submits once, then reads
+//           Sapiom's outcome with the documented UCP refresh. It never creates a purchase.
 // Env: SAPIOM_SANDBOX_USER_KEY, SAPIOM_TRANSACTION_ID, SAPIOM_TEST_BROWSER_PORT. Keep them out of logs.
 import { chromium } from "playwright";
-import { attachInterceptor, fillCard, httpPaymentRelay } from "@sapiom/browser-pay";
-import { existsSync, writeFileSync } from "node:fs";
+import { attachInterceptor, httpPaymentRelay } from "@sapiom/browser-pay";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 
 const role = process.argv[2];
 if (role !== "first" && role !== "second") throw new Error("Usage: node checkout.mjs first|second");
@@ -27,7 +29,7 @@ const tx = await read();
 if (tx.purchase?.type !== "ucp_checkout" || tx.nextAction?.type !== "payment_ready")
   throw new Error(`Expected a payment_ready UCP purchase; got ${tx.nextAction?.type}. Do not pay.`);
 const { placeholder } = tx.payment;
-const browser = await chromium.launchPersistentContext(`./profile-${role}`, {
+const browser = await chromium.launchPersistentContext("./profile", {
   headless: false,
   args: [`--remote-debugging-port=${port}`],
 });
@@ -37,9 +39,19 @@ const handle = await attachInterceptor(`http://127.0.0.1:${port}`, {
   placeholder: { number: placeholder.number, injectionRef: placeholder.injectionRef },
 });
 handle.on((e) => log("Browser Pay:", e.type, e.reason ?? ""));
+let refused = false;
+handle.on((e) => { if (e.type === "refused") refused = true; });
 
 const page = browser.pages()[0] ?? (await browser.newPage());
-await page.goto(tx.nextAction.continueUrl);
+if (role === "first") {
+  await page.goto(tx.nextAction.continueUrl);
+  await page.waitForURL(/\/checkouts\/cn\//, { timeout: 60000 });
+  writeFileSync("./checkout-page", page.url(), { mode: 0o600 });
+} else {
+  const saved = readFileSync("./checkout-page", "utf8").trim();
+  await page.goto(saved);
+  if (new URL(page.url()).pathname !== new URL(saved).pathname) throw new Error("Browser A's checkout did not reopen. Do not pay here.");
+}
 const email = page.locator('input[name="email"]');
 await email.waitFor({ timeout: 60000 });
 if (!(await email.inputValue())) {
@@ -53,8 +65,17 @@ if (!(await email.inputValue())) {
   await field("postalCode").fill("94105");
 }
 await page.getByText("Standard", { exact: true }).click();
-const filled = await fillCard(page, placeholder);
-if (!filled.ok) throw new Error("Card fields were not filled: " + filled.missing.join(","));
+// Browser Pay 0.9.0 removed fillCard. Type into each real Shopify card field: the input without
+// data-honeypot-field in its own checkout.pci.shopifyinc.com frame.
+const expiry = String(placeholder.expMonth).padStart(2, "0") + String(placeholder.expYear).slice(-2);
+for (const [name, value] of [["number", placeholder.number], ["expiry", expiry], ["verification_value", placeholder.cvc], ["name", "Jane Doe"]]) {
+  const frame = page.frames().find((f) => { try { const u = new URL(f.url()); return u.hostname === "checkout.pci.shopifyinc.com" && u.pathname.includes(`/${name}-`); } catch { return false; } });
+  if (!frame) { if (name === "name") continue; throw new Error("Card frame not found: " + name); }
+  const input = frame.locator(`input[name="${name}"]:not([data-honeypot-field])`);
+  if (name === "name" && (await input.inputValue())) continue;
+  await input.evaluate((el) => el.focus());
+  await page.keyboard.type(value, { delay: 30 });
+}
 log("checkout filled on", new URL(page.url()).origin, "- not submitted");
 
 if (role === "first") {
@@ -65,6 +86,10 @@ log("touch ./go after the recorder's resume phase passes");
 while (!existsSync("./go")) await new Promise((r) => setTimeout(r, 500));
 await page.getByRole("button", { name: /pay now/i }).click();
 log("submitted once");
+await page.waitForTimeout(5000);
+if (refused) {
+  log("Browser Pay refused the card request, so nothing was sent. Do not pay again on this page; see the guide.");
+}
 await page.waitForURL(/thank[-_]?you|orders\//i, { timeout: 120000 }).catch(() => log("no thank-you page within 120s"));
 const text = await page.locator("body").innerText();
 log("merchant page says order confirmed:", /your order is confirmed/i.test(text));

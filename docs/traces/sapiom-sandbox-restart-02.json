@@ -1,0 +1,90 @@
+{
+  "format": "receipt-gap/sapiom-browser-restart-v1",
+  "environment": "sapiom-sandbox",
+  "sdk": "@sapiom/browser-pay@0.9.0",
+  "sameProviderPurchase": true,
+  "purchasesCreated": 1,
+  "cardSent": false,
+  "events": [
+    {
+      "phase": "before",
+      "observedAt": "2026-12-03T14:28:56.581Z",
+      "state": "authorized",
+      "nextAction": "payment_ready",
+      "checkout": "ucp_checkout",
+      "order": "not_confirmed"
+    },
+    {
+      "phase": "closed",
+      "observedAt": "2026-12-03T14:29:09.053Z",
+      "debugEndpoint": "connection-refused"
+    },
+    {
+      "phase": "resume",
+      "observedAt": "2026-12-03T14:29:20.620Z",
+      "browser": "B, new process, new profile, opened continueUrl",
+      "state": "authorized",
+      "nextAction": "payment_ready",
+      "checkout": "ucp_checkout",
+      "order": "not_confirmed",
+      "pageCheckoutMatchesBrowserA": false,
+      "pageCheckoutMatchesPurchaseCheckout": false
+    },
+    {
+      "phase": "submit",
+      "observedAt": "2026-12-03T14:29:23.838Z",
+      "browserPay": {
+        "paused": 11,
+        "refused": 11,
+        "reason": "checkout_mismatch"
+      },
+      "merchantPage": "no order"
+    },
+    {
+      "phase": "read",
+      "observedAt": "2026-12-03T14:33:54.736Z",
+      "ucpRefreshCalls": 20,
+      "ucpRefreshStatus": 200,
+      "state": "authorized",
+      "nextAction": "payment_ready",
+      "order": "not_confirmed"
+    },
+    {
+      "phase": "resume",
+      "observedAt": "2026-12-03T14:40:49.370Z",
+      "browser": "B2, new process, Browser A's profile, opened Browser A's checkout page",
+      "state": "authorized",
+      "nextAction": "payment_ready",
+      "checkout": "ucp_checkout",
+      "order": "not_confirmed",
+      "pageCheckoutMatchesBrowserA": true,
+      "pageCheckoutMatchesPurchaseCheckout": false
+    },
+    {
+      "phase": "submit",
+      "observedAt": "2026-12-03T14:40:52.824Z",
+      "browserPay": {
+        "paused": 11,
+        "refused": 11,
+        "reason": "checkout_mismatch"
+      },
+      "merchantPage": "no order"
+    },
+    {
+      "phase": "read",
+      "observedAt": "2026-12-03T14:46:39.576Z",
+      "ucpRefreshCalls": 30,
+      "ucpRefreshStatus": 200,
+      "state": "authorized",
+      "nextAction": "payment_ready",
+      "order": "not_confirmed"
+    }
+  ],
+  "checkoutTokens": {
+    "purchaseCheckout": "token in UCP checkout.id (gid://shopify/Checkout/<token>) and continueUrl (/cart/c/<token>)",
+    "browserCheckouts": "each browser that followed continueUrl landed on /checkouts/cn/<token> with a different token; 3 browsers, 3 tokens, none equal to the purchase token",
+    "compared": "as SHA-256 prefixes in the private run directory; values not published"
+  },
+  "sapiomOrderOutcome": "not_confirmed",
+  "merchantPage": "no order placed"
+}
