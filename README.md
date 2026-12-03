@@ -106,6 +106,21 @@ A **submit** row represents a checkout that may have reached the merchant. Colla
 
 Two real Sapiom sandbox purchases were resumed in a second browser after the first was killed before **Pay now**. With Browser Pay 0.7.0 the card was sent once and the merchant page confirmed the order, but Sapiom's API kept order `not_confirmed`. With 0.9.0 Browser Pay refused the card with `checkout_mismatch`, even on the checkout page the first browser had opened, so nothing was sent. In both runs the browser's Shopify checkout token differed from the purchase's. The traces and the steps to repeat them are in [docs/sapiom-sandbox-restart.md](docs/sapiom-sandbox-restart.md).
 
+### Next step from a transaction read
+
+[`src/sapiom-next-step.ts`](src/sapiom-next-step.ts) maps one Sapiom transaction read to the single safe next step from [Confirm and recover](https://docs.sapiom.ai/transactions/confirm-and-recover) and Sapiom's MCP instructions. Undocumented states go to a person. A test enumerates 22,680 read combinations and checks that only `payment_ready` allows paying and that no state where the card may have gone allows a new purchase.
+
+Run against both real sandbox purchases (GET only):
+
+| Purchase | Read | Step |
+| --- | --- | --- |
+| Run 01 | `payment_submitted`, order `not_confirmed` | `refresh_order`, never pay or buy again |
+| Run 02 | `closed / payment_expired` | `new_transaction_if_wanted`, nothing was charged |
+
+```sh
+SAPIOM_USER_KEY=sk_test_... node examples/sapiom-next-step/check.mjs <transactionId>
+```
+
 ## Sapiom contract example
 
 ```sh
